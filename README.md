@@ -7,9 +7,12 @@ FIFO method. A React dashboard shows stock, the transaction ledger and updates l
 
 | Item | URL |
 | --- | --- |
-| Frontend | `<add deployed frontend URL>` |
-| Backend API | `<add deployed backend URL>` (health check: `/health`) |
-| Login | ID: `<AUTH_USERNAME>` / Password: `<AUTH_PASSWORD>` |
+| Frontend | https://inventory-fifo-sooty.vercel.app |
+| Backend API | https://inventory-fifo-fk7w.onrender.com (health check: `/health`) |
+| Login | Shared in the submission email |
+
+The backend runs on a free Render instance, so the first request after a period of
+inactivity can take up to a minute while the service wakes up.
 
 ## Architecture
 
