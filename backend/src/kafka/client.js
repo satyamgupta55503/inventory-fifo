@@ -5,12 +5,20 @@
 import { Kafka, logLevel } from 'kafkajs';
 import { config } from '../config.js';
 
-const { brokers, clientId, ssl, saslMechanism, username, password } = config.kafka;
+const { brokers, clientId, ssl, saslMechanism, username, password, sslCa, sslCert, sslKey } =
+  config.kafka;
+
+/** TLS options: plain TLS, or TLS with a custom CA and client certificate when provided. */
+const tlsOptions = !ssl
+  ? false
+  : sslCa || sslCert || sslKey
+    ? { ca: sslCa ? [sslCa] : undefined, cert: sslCert, key: sslKey }
+    : true;
 
 export const kafka = new Kafka({
   clientId,
   brokers,
-  ssl,
+  ssl: tlsOptions,
   logLevel: logLevel.WARN,
   ...(saslMechanism && { sasl: { mechanism: saslMechanism, username, password } }),
 });

@@ -10,6 +10,8 @@ const bool = (value, fallback = false) =>
 const list = (value, fallback = []) =>
   value ? value.split(',').map((item) => item.trim()).filter(Boolean) : fallback;
 
+const pem = (value) => (value ? value.replace(/\\n/g, '\n') : undefined);
+
 const required = (name) => {
   const value = process.env[name];
   if (!value) {
@@ -41,6 +43,11 @@ export const config = {
     clientId: process.env.KAFKA_CLIENT_ID || 'inventory-service',
     partitions: Number(process.env.KAFKA_TOPIC_PARTITIONS || 3),
     ssl: bool(process.env.KAFKA_SSL),
+    // Optional PEM material for brokers that authenticate with TLS client certificates.
+    // Newlines may be written as the two characters "\n" in single-line env values.
+    sslCa: pem(process.env.KAFKA_SSL_CA),
+    sslCert: pem(process.env.KAFKA_SSL_CERT),
+    sslKey: pem(process.env.KAFKA_SSL_KEY),
     saslMechanism: process.env.KAFKA_SASL_MECHANISM || '',
     username: process.env.KAFKA_USERNAME || '',
     password: process.env.KAFKA_PASSWORD || '',

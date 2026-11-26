@@ -1,0 +1,43 @@
+# Render Blueprint: provisions the backend web service.
+# The PostgreSQL database is hosted on Neon, so DATABASE_URL is supplied in the dashboard.
+# Values marked "sync: false" are requested in the Render dashboard on first deploy.
+services:
+  - type: web
+    name: inventory-fifo-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: KAFKA_TOPIC
+        value: inventory-events
+      - key: KAFKA_SSL
+        value: "true"
+      - key: KAFKA_BROKERS
+        sync: false
+      - key: KAFKA_SSL_CA
+        sync: false
+      - key: KAFKA_SSL_CERT
+        sync: false
+      - key: KAFKA_SSL_KEY
+        sync: false
+      - key: KAFKA_SASL_MECHANISM
+        sync: false
+      - key: KAFKA_USERNAME
+        sync: false
+      - key: KAFKA_PASSWORD
+        sync: false
+      - key: AUTH_USERNAME
+        sync: false
+      - key: AUTH_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
