@@ -1,0 +1,25 @@
+{
+  "name": "inventory-fifo-backend",
+  "version": "1.0.0",
+  "description": "FIFO inventory management API with a Kafka ingestion consumer",
+  "main": "src/server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/db/migrate.js",
+    "simulate": "node scripts/simulator.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.12.0"
+  }
+}
